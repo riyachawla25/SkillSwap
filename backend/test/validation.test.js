@@ -40,3 +40,4 @@ test('accepts advanced experience level', () => assert.equal(validateSkill({ tit
 test('rejects unsupported experience levels', () => assert.match(validateSkill({ title: 'Python', description: 'Lessons', category: 'Technology', type: 'offer', level: 'Expert' }), /experience level/))
 test('accepts skill values with surrounding whitespace', () => assert.equal(validateSkill({ title: ' Python ', description: ' Lessons ', category: ' Technology ', type: 'offer' }), null))
 test('accepts punctuation in skill titles', () => assert.equal(validateSkill({ title: 'C++ & Web: Level 1', description: 'Lessons', category: 'Technology', type: 'offer' }), null))
+test('leaves plain search text unchanged', () => assert.equal(escapeRegex('skillswap'), 'skillswap'))
