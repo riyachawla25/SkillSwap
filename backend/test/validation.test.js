@@ -20,3 +20,4 @@ test('accepts unicode names', () => assert.equal(validateSignup({ name: 'Riya Ch
 test('accepts signup values with surrounding whitespace', () => assert.equal(validateSignup({ name: ' Riya ', email: ' riya@example.com ', password: 'safePass123' }), null))
 test('accepts a skill offer', () => assert.equal(validateSkill({ title: 'Guitar basics', description: 'Weekly beginner lessons', category: 'Creative Arts', type: 'offer' }), null))
 test('accepts a learning request', () => assert.equal(validateSkill({ title: 'Learn Python', description: 'I want to learn automation', category: 'Technology', type: 'learn' }), null))
+test('requires a skill title', () => assert.match(validateSkill({ description: 'Lessons available', category: 'Technology', type: 'offer' }), /title, category/))
