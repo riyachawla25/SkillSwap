@@ -18,3 +18,4 @@ test('accepts uppercase email addresses for normalization', () => assert.equal(v
 test('accepts email addresses with a plus tag', () => assert.equal(validateSignup({ name: 'Riya', email: 'riya+design@example.com', password: 'safePass123' }), null))
 test('accepts unicode names', () => assert.equal(validateSignup({ name: 'Riya Chawla', email: 'riya@example.com', password: 'safePass123' }), null))
 test('accepts signup values with surrounding whitespace', () => assert.equal(validateSignup({ name: ' Riya ', email: ' riya@example.com ', password: 'safePass123' }), null))
+test('accepts a skill offer', () => assert.equal(validateSkill({ title: 'Guitar basics', description: 'Weekly beginner lessons', category: 'Creative Arts', type: 'offer' }), null))
