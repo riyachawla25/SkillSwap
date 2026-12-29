@@ -51,3 +51,4 @@ test('creates a two-part signed token', () => { const token = createToken('user-
 test('verifies the user id from a valid token', () => { const token = createToken('user-42', 'test-secret'); assert.equal(verifyToken(token, 'test-secret'), 'user-42') })
 test('rejects tokens signed with a different secret', () => { const token = createToken('user-42', 'first-secret'); assert.equal(verifyToken(token, 'second-secret'), null) })
 test('rejects expired tokens', () => { const token = createToken('user-42', 'test-secret', 1, 1000); assert.equal(verifyToken(token, 'test-secret', 3000), null) })
+test('rejects a modified token payload', () => { const [payload, signature] = createToken('user-42', 'test-secret').split('.'); const changed = Buffer.from(JSON.stringify({ sub: 'attacker', exp: 9999999999 })).toString('base64url'); assert.equal(verifyToken(`${changed}.${signature}`, 'test-secret'), null); assert.ok(payload) })
