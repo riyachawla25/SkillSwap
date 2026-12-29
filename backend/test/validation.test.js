@@ -23,3 +23,4 @@ test('accepts a learning request', () => assert.equal(validateSkill({ title: 'Le
 test('requires a skill title', () => assert.match(validateSkill({ description: 'Lessons available', category: 'Technology', type: 'offer' }), /title, category/))
 test('rejects a whitespace-only skill title', () => assert.match(validateSkill({ title: '   ', description: 'Lessons available', category: 'Technology', type: 'offer' }), /title, category/))
 test('requires a skill description', () => assert.match(validateSkill({ title: 'Python', category: 'Technology', type: 'offer' }), /title, category/))
+test('rejects a whitespace-only skill description', () => assert.match(validateSkill({ title: 'Python', description: ' ', category: 'Technology', type: 'offer' }), /title, category/))
