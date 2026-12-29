@@ -45,3 +45,4 @@ test('escapes periods in search text', () => assert.equal(escapeRegex('guitar.le
 test('escapes square brackets in search text', () => assert.equal(escapeRegex('a[b]'), 'a\\[b\\]'))
 test('escapes plus signs in search text', () => assert.equal(escapeRegex('a+b'), 'a\\+b'))
 test('preserves empty search text', () => assert.equal(escapeRegex(''), ''))
+test('escapes all regular expression metacharacters', () => { const chars = '.*+?^${}()|[]\\'; assert.equal(escapeRegex(chars), '\\.\\*\\+\\?\\^\\$\\{\\}\\(\\)\\|\\[\\]\\\\') })
