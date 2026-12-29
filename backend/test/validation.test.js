@@ -1,6 +1,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const { validateSignup, validateSkill, escapeRegex } = require('../utils/validation')
+const { createToken, verifyToken } = require('../utils/tokens')
 
 test('accepts a valid account registration', () => {
   assert.equal(validateSignup({ name: 'Riya', email: 'riya@example.com', password: 'safePass123' }), null)
@@ -46,3 +47,4 @@ test('escapes square brackets in search text', () => assert.equal(escapeRegex('a
 test('escapes plus signs in search text', () => assert.equal(escapeRegex('a+b'), 'a\\+b'))
 test('preserves empty search text', () => assert.equal(escapeRegex(''), ''))
 test('escapes all regular expression metacharacters', () => { const chars = '.*+?^${}()|[]\\'; assert.equal(escapeRegex(chars), '\\.\\*\\+\\?\\^\\$\\{\\}\\(\\)\\|\\[\\]\\\\') })
+test('creates a two-part signed token', () => { const token = createToken('user-7', 'test-secret'); assert.equal(token.split('.').length, 2) })
