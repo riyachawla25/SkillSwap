@@ -12,3 +12,4 @@ test('rejects malformed email formats', () => { for (const email of ['riya.examp
 test('rejects email addresses containing whitespace', () => assert.match(validateSignup({ name: 'Riya', email: 'ri ya@example.com', password: 'safePass123' }), /valid name and email/))
 test('rejects passwords shorter than eight characters', () => assert.match(validateSignup({ name: 'Riya', email: 'riya@example.com', password: '1234567' }), /at least 8 characters/))
 test('accepts an eight-character password', () => assert.equal(validateSignup({ name: 'Riya', email: 'riya@example.com', password: '12345678' }), null))
+test('rejects account names longer than eighty characters', () => assert.match(validateSignup({ name: 'x'.repeat(81), email: 'riya@example.com', password: 'safePass123' }), /valid name and email/))
