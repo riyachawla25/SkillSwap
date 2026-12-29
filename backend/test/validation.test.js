@@ -16,3 +16,4 @@ test('rejects account names longer than eighty characters', () => assert.match(v
 test('accepts an account name of exactly eighty characters', () => assert.equal(validateSignup({ name: 'x'.repeat(80), email: 'riya@example.com', password: 'safePass123' }), null))
 test('accepts uppercase email addresses for normalization', () => assert.equal(validateSignup({ name: 'Riya', email: 'RIYA@EXAMPLE.COM', password: 'safePass123' }), null))
 test('accepts email addresses with a plus tag', () => assert.equal(validateSignup({ name: 'Riya', email: 'riya+design@example.com', password: 'safePass123' }), null))
+test('accepts unicode names', () => assert.equal(validateSignup({ name: 'Riya Chawla', email: 'riya@example.com', password: 'safePass123' }), null))
