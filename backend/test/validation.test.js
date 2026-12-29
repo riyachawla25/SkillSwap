@@ -25,3 +25,4 @@ test('rejects a whitespace-only skill title', () => assert.match(validateSkill({
 test('requires a skill description', () => assert.match(validateSkill({ title: 'Python', category: 'Technology', type: 'offer' }), /title, category/))
 test('rejects a whitespace-only skill description', () => assert.match(validateSkill({ title: 'Python', description: ' ', category: 'Technology', type: 'offer' }), /title, category/))
 test('requires a skill category', () => assert.match(validateSkill({ title: 'Python', description: 'Lessons available', type: 'offer' }), /title, category/))
+test('rejects categories outside the community list', () => assert.match(validateSkill({ title: 'Python', description: 'Lessons', category: 'Random', type: 'offer' }), /valid skill category/))
