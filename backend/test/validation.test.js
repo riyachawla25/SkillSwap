@@ -50,3 +50,4 @@ test('escapes all regular expression metacharacters', () => { const chars = '.*+
 test('creates a two-part signed token', () => { const token = createToken('user-7', 'test-secret'); assert.equal(token.split('.').length, 2) })
 test('verifies the user id from a valid token', () => { const token = createToken('user-42', 'test-secret'); assert.equal(verifyToken(token, 'test-secret'), 'user-42') })
 test('rejects tokens signed with a different secret', () => { const token = createToken('user-42', 'first-secret'); assert.equal(verifyToken(token, 'second-secret'), null) })
+test('rejects expired tokens', () => { const token = createToken('user-42', 'test-secret', 1, 1000); assert.equal(verifyToken(token, 'test-secret', 3000), null) })
