@@ -8,3 +8,4 @@ test('accepts a valid account registration', () => {
 test('requires a name during signup', () => assert.equal(validateSignup({ email: 'riya@example.com', password: 'safePass123' }), 'Please fill in all fields.'))
 test('requires an email during signup', () => assert.equal(validateSignup({ name: 'Riya', password: 'safePass123' }), 'Please fill in all fields.'))
 test('requires a password during signup', () => assert.equal(validateSignup({ name: 'Riya', email: 'riya@example.com' }), 'Please fill in all fields.'))
+test('rejects malformed email formats', () => { for (const email of ['riya.example.com', 'riya@', 'riya@@example.com']) assert.match(validateSignup({ name: 'Riya', email, password: 'safePass123' }), /valid name and email/) })
