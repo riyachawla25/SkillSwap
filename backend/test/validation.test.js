@@ -32,3 +32,4 @@ test('requires a skill post type', () => assert.match(validateSkill({ title: 'Py
 test('rejects skill titles longer than eighty characters', () => assert.match(validateSkill({ title: 'x'.repeat(81), description: 'Lessons', category: 'Technology', type: 'offer' }), /too long/))
 test('rejects descriptions longer than five hundred characters', () => assert.match(validateSkill({ title: 'Python', description: 'x'.repeat(501), category: 'Technology', type: 'offer' }), /too long/))
 test('accepts a skill title of exactly eighty characters', () => assert.equal(validateSkill({ title: 'x'.repeat(80), description: 'Lessons', category: 'Technology', type: 'offer' }), null))
+test('accepts a description of exactly five hundred characters', () => assert.equal(validateSkill({ title: 'Python', description: 'x'.repeat(500), category: 'Technology', type: 'offer' }), null))
