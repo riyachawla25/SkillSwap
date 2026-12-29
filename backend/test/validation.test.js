@@ -28,3 +28,4 @@ test('requires a skill category', () => assert.match(validateSkill({ title: 'Pyt
 test('rejects categories outside the community list', () => assert.match(validateSkill({ title: 'Python', description: 'Lessons', category: 'Random', type: 'offer' }), /valid skill category/))
 test('requires the selected category spelling', () => assert.match(validateSkill({ title: 'Python', description: 'Lessons', category: 'technology', type: 'offer' }), /valid skill category/))
 test('rejects unsupported skill post types', () => assert.match(validateSkill({ title: 'Python', description: 'Lessons', category: 'Technology', type: 'trade' }), /teach or want to learn/))
+test('requires a skill post type', () => assert.match(validateSkill({ title: 'Python', description: 'Lessons', category: 'Technology' }), /teach or want to learn/))
