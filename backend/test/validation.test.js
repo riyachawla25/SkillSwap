@@ -37,3 +37,4 @@ test('allows the default experience level', () => assert.equal(validateSkill({ t
 test('accepts beginner experience level', () => assert.equal(validateSkill({ title: 'Python', description: 'Lessons', category: 'Technology', type: 'offer', level: 'Beginner' }), null))
 test('accepts intermediate experience level', () => assert.equal(validateSkill({ title: 'Python', description: 'Lessons', category: 'Technology', type: 'offer', level: 'Intermediate' }), null))
 test('accepts advanced experience level', () => assert.equal(validateSkill({ title: 'Python', description: 'Lessons', category: 'Technology', type: 'offer', level: 'Advanced' }), null))
+test('rejects unsupported experience levels', () => assert.match(validateSkill({ title: 'Python', description: 'Lessons', category: 'Technology', type: 'offer', level: 'Expert' }), /experience level/))
