@@ -48,3 +48,4 @@ test('escapes plus signs in search text', () => assert.equal(escapeRegex('a+b'),
 test('preserves empty search text', () => assert.equal(escapeRegex(''), ''))
 test('escapes all regular expression metacharacters', () => { const chars = '.*+?^${}()|[]\\'; assert.equal(escapeRegex(chars), '\\.\\*\\+\\?\\^\\$\\{\\}\\(\\)\\|\\[\\]\\\\') })
 test('creates a two-part signed token', () => { const token = createToken('user-7', 'test-secret'); assert.equal(token.split('.').length, 2) })
+test('verifies the user id from a valid token', () => { const token = createToken('user-42', 'test-secret'); assert.equal(verifyToken(token, 'test-secret'), 'user-42') })
