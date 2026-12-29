@@ -1,4 +1,3 @@
-const crypto = require('node:crypto')
 const path = require('node:path')
 const express = require('express')
 const cors = require('cors')
@@ -7,45 +6,15 @@ require('dotenv').config({ path: path.join(__dirname, '.env') })
 
 const User = require('./models/User')
 const Skill = require('./models/Skill')
+const { createToken, verifyToken } = require('./utils/tokens')
+const { validateSignup, validateSkill, escapeRegex } = require('./utils/validation')
 
 const app = express()
 const PORT = Number(process.env.PORT) || 5000
 const TOKEN_SECRET = process.env.TOKEN_SECRET || 'skillswap-local-development-secret'
-const TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7
 
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || true }))
 app.use(express.json({ limit: '20kb' }))
-
-function createToken(userId) {
-  const payload = Buffer.from(JSON.stringify({
-    sub: String(userId),
-    exp: Math.floor(Date.now() / 1000) + TOKEN_TTL_SECONDS
-  })).toString('base64url')
-  const signature = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('base64url')
-  return `${payload}.${signature}`
-}
-
-function verifyToken(token) {
-  const [payload, signature] = String(token || '').split('.')
-  if (!payload || !signature) return null
-
-  const expected = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest()
-  let received
-  try {
-    received = Buffer.from(signature, 'base64url')
-  } catch {
-    return null
-  }
-
-  if (received.length !== expected.length || !crypto.timingSafeEqual(received, expected)) return null
-
-  try {
-    const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString())
-    return decoded.exp > Math.floor(Date.now() / 1000) ? decoded.sub : null
-  } catch {
-    return null
-  }
-}
 
 function requireDatabase(req, res, next) {
   if (mongoose.connection.readyState !== 1) {
@@ -58,7 +27,7 @@ function requireDatabase(req, res, next) {
 }
 
 async function requireAuth(req, res, next) {
-  const userId = verifyToken(req.get('authorization')?.replace(/^Bearer\s+/i, ''))
+  const userId = verifyToken(req.get('authorization')?.replace(/^Bearer\s+/i, ''), TOKEN_SECRET)
   if (!userId) {
     return res.status(401).json({ success: false, message: 'Please log in to continue.' })
   }
@@ -93,16 +62,8 @@ app.post('/api/auth/signup', requireDatabase, async (req, res, next) => {
     const name = String(req.body.name || '').trim()
     const email = String(req.body.email || '').trim().toLowerCase()
     const password = String(req.body.password || '')
-
-    if (!name || !email || !password) {
-      return res.status(400).json({ success: false, message: 'Please fill in all fields.' })
-    }
-    if (name.length > 80 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return res.status(400).json({ success: false, message: 'Enter a valid name and email address.' })
-    }
-    if (password.length < 8) {
-      return res.status(400).json({ success: false, message: 'Password must be at least 8 characters.' })
-    }
+    const validationError = validateSignup({ name, email, password })
+    if (validationError) return res.status(400).json({ success: false, message: validationError })
 
     const existing = await User.findOne({ email })
     if (existing) return res.status(409).json({ success: false, message: 'Email is already registered.' })
@@ -141,7 +102,7 @@ app.get('/api/skills', requireDatabase, async (req, res, next) => {
     if (['offer', 'learn'].includes(req.query.type)) filter.type = req.query.type
     if (req.query.category && req.query.category !== 'All') filter.category = req.query.category
     if (req.query.q) {
-      const safeQuery = String(req.query.q).trim().slice(0, 80).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      const safeQuery = escapeRegex(String(req.query.q).trim().slice(0, 80))
       filter.$or = [
         { title: { $regex: safeQuery, $options: 'i' } },
         { description: { $regex: safeQuery, $options: 'i' } },
@@ -166,16 +127,8 @@ app.post('/api/skills', requireDatabase, requireAuth, async (req, res, next) => 
     const category = String(req.body.category || '').trim()
     const type = String(req.body.type || '')
     const level = String(req.body.level || 'Any level')
-
-    if (!title || !description || !category) {
-      return res.status(400).json({ success: false, message: 'Add a title, category, and short description.' })
-    }
-    if (title.length > 80 || description.length > 500) {
-      return res.status(400).json({ success: false, message: 'Title or description is too long.' })
-    }
-    if (!['offer', 'learn'].includes(type)) {
-      return res.status(400).json({ success: false, message: 'Choose whether you can teach or want to learn this skill.' })
-    }
+    const validationError = validateSkill({ title, description, category, type, level })
+    if (validationError) return res.status(400).json({ success: false, message: validationError })
 
     const skill = await Skill.create({ title, description, category, type, level, user: req.user._id })
     await skill.populate('user', 'name email')
