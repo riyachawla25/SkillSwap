@@ -4,7 +4,7 @@ SkillSwap is a MERN application for sharing skills. Members can create an accoun
 
 ## Project links
 
-- **Live deployment:** Pending deployment. See [Deploy to Render](#deploy-to-render).
+- **Live deployment:** [https://skillswap-9b2t.onrender.com](https://skillswap-9b2t.onrender.com)
 - **GitHub repository:** [riyachawla25/SkillSwap](https://github.com/riyachawla25/SkillSwap)
 
 ## Features
