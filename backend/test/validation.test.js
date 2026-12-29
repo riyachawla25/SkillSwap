@@ -42,3 +42,4 @@ test('accepts skill values with surrounding whitespace', () => assert.equal(vali
 test('accepts punctuation in skill titles', () => assert.equal(validateSkill({ title: 'C++ & Web: Level 1', description: 'Lessons', category: 'Technology', type: 'offer' }), null))
 test('leaves plain search text unchanged', () => assert.equal(escapeRegex('skillswap'), 'skillswap'))
 test('escapes periods in search text', () => assert.equal(escapeRegex('guitar.lessons'), 'guitar\\.lessons'))
+test('escapes square brackets in search text', () => assert.equal(escapeRegex('a[b]'), 'a\\[b\\]'))
