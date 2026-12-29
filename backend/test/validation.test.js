@@ -35,3 +35,4 @@ test('accepts a skill title of exactly eighty characters', () => assert.equal(va
 test('accepts a description of exactly five hundred characters', () => assert.equal(validateSkill({ title: 'Python', description: 'x'.repeat(500), category: 'Technology', type: 'offer' }), null))
 test('allows the default experience level', () => assert.equal(validateSkill({ title: 'Python', description: 'Lessons', category: 'Technology', type: 'offer' }), null))
 test('accepts beginner experience level', () => assert.equal(validateSkill({ title: 'Python', description: 'Lessons', category: 'Technology', type: 'offer', level: 'Beginner' }), null))
+test('accepts intermediate experience level', () => assert.equal(validateSkill({ title: 'Python', description: 'Lessons', category: 'Technology', type: 'offer', level: 'Intermediate' }), null))
